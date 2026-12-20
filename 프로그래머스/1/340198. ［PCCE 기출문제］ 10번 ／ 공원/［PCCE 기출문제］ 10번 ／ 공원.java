@@ -1,48 +1,57 @@
-import java.util.*;
+import java.util.Arrays;
+
 class Solution {
     public int solution(int[] mats, String[][] park) {
-        int answer = -1;
-        //어떤 돗자리가 젤 큰지 저장하기 위함 list
-        List<Integer> list = new ArrayList<>();
-        //공원 크기 
-        int n = park.length;
-        int m = park[0].length;
-        for(int i = 0 ; i<n ; i++){
-            for(int j = 0; j<m; j++){
-                //돗자리를 필 수 있다면 로직 시작
-                if(park[i][j].equals("-1")){
-                    // mats에 있는 모든 돗자리를 탐색
-                    //5,3,2 이면 5*5, 3*3 ,2*2가 가능한 지 탐색
-                    for(int k = 0; k<mats.length; k++){
-                        int num = mats[k];
-                        int count = 0 ;
-                        for(int x = i; x<i+num; x++){
-                            for(int y = j; y<j+num; y++){
-                                if(x < 0 || x >= n || y < 0|| y >= m){
-                                    continue;
-                                }
-                                if(park[x][y].equals("-1")){
-                                    count++;
-                                }
-                            }
-                        }
-                        
-                        if(count == num*num){
-                            list.add(num);
+        int rows = park.length;
+        int cols = park[0].length;
+        int maxL = 0; // 공원에 깔 수 있는 가장 큰 정사각형 변의 길이
+
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                // 시작점이 빈칸("-1")이 아니면 패스
+                if (!"-1".equals(park[i][j])) continue;
+
+                int size = 1; // 일단 1x1은 가능
+                boolean canExpand = true;
+
+                // size를 1씩 키워가며 (i + size, j + size)가 범위 안인지 확인
+                while (i + size < rows && j + size < cols && canExpand) {
+                    // 1. 새로 추가되는 오른쪽 세로줄 확인
+                    for (int r = i; r <= i + size; r++) {
+                        if (!"-1".equals(park[r][j + size])) {
+                            canExpand = false;
+                            break;
                         }
                     }
+                    // 2. 새로 추가되는 아래쪽 가로줄 확인
+                    if (canExpand) {
+                        for (int c = j; c <= j + size; c++) {
+                            if (!"-1".equals(park[i + size][c])) {
+                                canExpand = false;
+                                break;
+                            }
+                        }
+                    }
+
+                    // 테두리가 모두 "-1"이면 크기를 1 키움
+                    if (canExpand) {
+                        size++;
+                    }
                 }
+                
+                maxL = Math.max(maxL, size);
             }
         }
-        
-        //가능한 돗자리가 없다면 -1
-        if(list.size() == 0){
-            answer = -1;
-        }else{
-            //가능한 돗자리가 있다면 그중에 젤 큰 사이즈 저장
-            Collections.sort(list);
-            answer = list.get(list.size()-1);
+
+        // mats 정렬 후 maxL 이하인 가장 큰 값 찾기 (없으면 -1)
+        Arrays.sort(mats);
+        int answer = -1;
+        for (int mat : mats) {
+            if (mat <= maxL) {
+                answer = mat;
+            }
         }
+
         return answer;
     }
 }
