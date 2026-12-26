@@ -1,38 +1,51 @@
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
+import java.util.*;
 
 class Solution {
     public int[] solution(String[] id_list, String[] report, int k) {
-        int[] answer = new int[id_list.length];
-        Map<String, HashSet<String>> reportMap = new HashMap<>();
-        Map<String, Integer>  answerMap = new HashMap<>();
+        int[] answer = {};
         
+ 
+        
+        // 배열에 hashamp을 만든다 key 사람 value 메일 받은 횟수 
+        HashMap<String, Integer> id_result = new HashMap<>();
+        HashMap<String, HashSet<String>> id_report = new HashMap<>();
+
         for(int i = 0; i < id_list.length; i++){
-            HashSet<String> reportingId = new HashSet<>();
-            reportMap.put(id_list[i], reportingId);
-            answerMap.put(id_list[i], 0);
+            id_result.put(id_list[i], 0);
+            id_report.put(id_list[i], new HashSet());
         }
         
-        for(String r : report){
-            String[] reportStr = r.split(" ");
-            reportMap.get(reportStr[1]).add(reportStr[0]);
+         for (String r : report) {
+                String[] split = r.split(" ");
+                String from = split[0]; // 신고한 사람
+                String to = split[1];   // 신고당한 사람
+
+                // 신고당한 사람(to)의 HashSet에 신고한 사람(from) 추가
+                id_report.get(to).add(from);
         }
-        
-        for(String reportUser : reportMap.keySet()){
-            HashSet<String>  user = reportMap.get(reportUser);
-            if(user.size() >= k){
-                for(String userId : user){
-                    answerMap.put(userId, answerMap.get(userId) +1);
+
+
+        for(int i = 0; i < id_list.length; i++){
+           
+            if(id_report.get(id_list[i]).size() >= k){
+                String[] arr = id_report.get(id_list[i]).toArray(new String[0]);   
+                for(int j = 0; j <  arr.length; j++){
+                    id_result.put(arr[j], id_result.get(arr[j]) +1);
                 }
             }
         }
+    
+                
+          
         
-        for(int i = 0; i < id_list.length; i++){
-            answer[i] = answerMap.get(id_list[i]);
+        answer = new int[id_list.length];
+        
+        for(int i = 0; i < answer.length; i++){
+            answer[i] = id_result.get(id_list[i]);
         }
         
-        
-        return answer;
+        return  answer;
     }
+        
 }
+        
