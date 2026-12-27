@@ -1,19 +1,16 @@
 import java.util.Arrays;
-
 class Solution {
     public String solution(String s) {
-        String answer = "";
+        String[] sNum = s.split(" ");
         
-        String[] array =  s.split(" ");
-        int[] arrayInt = new int[array.length];
+        int[] num = new int[sNum.length];
         
-        for(int i = 0; i < arrayInt.length; i++){
-            arrayInt[i] = Integer.parseInt(array[i]);
+        for(int i = 0; i < sNum.length; i++){
+            num[i] = Integer.parseInt(sNum[i]);
         }
         
-        Arrays.sort(arrayInt);
-        String result = arrayInt[0] + " " + arrayInt[arrayInt.length -1];
+        Arrays.sort(num);
         
-        return result;
+        return num[0]+" "+num[num.length -1];
     }
 }
