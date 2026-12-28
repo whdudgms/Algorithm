@@ -1,17 +1,23 @@
 class Solution {
+    
+    int[] data = new int[100001];
+    
     public int solution(int n) {
-        int MOD = 1234567;
-
-        int prev2 = 0; // F(0)
-        int prev1 = 1; // F(1)
-        int current = 0;
-
-        for (int i = 2; i <= n; i++) {
-            current = (prev1 + prev2) % MOD;
-            prev2 = prev1;
-            prev1 = current;
+        return fibo(n);
+    }
+    
+    
+    public int fibo(int n){
+        
+        if(n <= 1){
+            return n;
         }
-
-        return current;
+        
+        if(data[n] != 0){
+            return data[n] % 1234567;
+        }
+        
+        return data[n] = (fibo(n - 2) + fibo(n - 1)) % 1234567;
+        
     }
 }
