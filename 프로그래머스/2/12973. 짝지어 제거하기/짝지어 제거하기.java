@@ -1,18 +1,23 @@
-class Solution {
-    public int solution(String s) {
-       StringBuilder sb = new StringBuilder();
+import java.util.Stack;
+
+class Solution
+{
+    public int solution(String s)
+    {
+        Stack<Character> stack = new Stack<>();
         
         for(int i = 0; i < s.length(); i++){
             char c = s.charAt(i);
-            int len = sb.length();
-            
-            if(len > 0 && sb.charAt(len - 1) == c){
-                sb.deleteCharAt(len - 1);
+        
+        
+            if(!stack.isEmpty() && stack.peek() == c){
+                stack.pop();
             }else{
-                sb.append(c);
+                stack.push(c);
             }
         }
-        
-        return sb.length() == 0 ? 1 : 0;
+
+
+        return stack.isEmpty() ? 1 : 0;
     }
 }
