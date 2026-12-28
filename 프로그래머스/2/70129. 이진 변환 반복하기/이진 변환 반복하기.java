@@ -1,24 +1,37 @@
 class Solution {
     public int[] solution(String s) {
-        int[] answer = {0, 0};
         
         
-        while(!s.equals("1")){
+        int deZero = 0;
+        int count = 0;
+        
+        String ss = s;
+        
+        while(!"1".equals(ss)){
             
-            int before = s.length();
             
-            s = s.replaceAll("0", "");
-            int after = s.length();		//0을 제거한 후 길이
+            for(int i = 0; i <  ss.length(); i++){
+                if(ss.charAt(i) == '0'){
+                    deZero++;  
+                }
+            }
             
-            answer[1] += before - after;
+           ss = ss.replaceAll("0", "");
             
-            s = Integer.toBinaryString(after);
+            // 2진수 변환 
+            int num = ss.length();
+            String str = "";
             
-            answer[0]++;
+            while(num > 0){
+                str =  (num % 2 ) + str;
+                num = num / 2;
+            }
+            ss = str;
+            count++;
             
         }
         
         
-        return answer;
+        return new int[]{count, deZero};
     }
 }
