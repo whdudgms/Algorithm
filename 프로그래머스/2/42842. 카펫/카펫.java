@@ -1,23 +1,17 @@
-class Solution {
-    public int[] solution(int brown, int yellow) {
-        
+class Solution{
+    public int[] solution(int brown, int yellow){
         int[] answer = new int[2];
         
-        int sum = brown + yellow;
-        
-        for(int i = 3; i < sum / 2; i++){
-            int row  = i;
-            int col = sum / row;
-            
-            
-            if((row - 2) * (col - 2) == yellow){
-                answer[0] = col;
-                answer[1] = row;
-                break;
+        for(int i = 3; i < brown+ yellow; i++){
+            int width = (brown  + yellow) / i;
+            if(width >= i){
+                if((i - 2) * (width - 2) == yellow){
+                    answer[0] = width;
+                    answer[1] = i;
+                    break;
+                }
             }
         }
-        
-        
         return answer;
     }
 }
